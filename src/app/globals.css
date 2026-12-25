@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@layer base {
+body{background:linear-gradient(160deg,#FFF9FD,#F7D5E8,#fff,#D8C9F4,#FFF9FD);color:#45344F;font-family:'Plus Jakarta Sans',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1}
+h2{font-size:clamp(2.4rem,7vw,5.5rem);text-align:center}
+section{position:relative;min-height:100svh;padding:6rem 1.25rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+button{cursor:pointer}
+}
+.script{font-family:Allura,cursive;font-size:2.4rem;color:#9275B9}
+.glass{background:#ffffff80;backdrop-filter:blur(14px);border:1px solid #fff;box-shadow:0 20px 50px #9275b933;border-radius:1.5rem}
+.btn{padding:.9rem 1.8rem;border-radius:99px;background:#45344F;color:#fff;font-weight:600}
+.float{animation:float 7s ease-in-out infinite}
+.spin{animation:spin 14s linear infinite}
+.wave i{display:inline-block;width:5px;height:32px;margin:2px;background:#B9A1E5;border-radius:4px;animation:wave 1s ease-in-out infinite}
+@keyframes float{50%{translate:0 -18px;rotate:5deg}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes wave{50%{scale:1 .25}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.a-moon{animation:swing 6s infinite ease-in-out}@keyframes swing{50%{rotate:12deg}}
+.a-star{animation:twinkle 3s infinite ease-in-out}@keyframes twinkle{50%{scale:1.2;rotate:25deg}}
+.a-planet{animation:bob 8s infinite ease-in-out}@keyframes bob{50%{translate:14px -20px;rotate:-6deg}}
+.a-bow{animation:flutter 4s infinite ease-in-out}@keyframes flutter{50%{rotate:-8deg;scale:1.06 .96}}
+.a-butterfly{animation:fly 7s infinite ease-in-out}@keyframes fly{25%{translate:30px -25px;scale:.6 1}50%{translate:55px 0}75%{translate:25px 20px;scale:.6 1}}
+.a-flower{animation:turn 18s linear infinite}@keyframes turn{to{rotate:360deg}}
+.a-notes{animation:hop 2s infinite ease-in-out}@keyframes hop{50%{translate:0 -22px;rotate:10deg}}
+.a-headphones{animation:beat 1.4s infinite ease-in-out}@keyframes beat{50%{scale:1.08}}
+.a-heart{animation:pulse 1.8s infinite ease-in-out}@keyframes pulse{15%{scale:1.2}30%{scale:1}45%{scale:1.14}60%{scale:1}}
+.a-ribbon{animation:wave2 5s infinite ease-in-out}@keyframes wave2{50%{rotate:9deg;translate:8px 0}}
+.a-key{animation:sway 4s infinite ease-in-out}@keyframes sway{50%{rotate:-22deg}}
+.a-bottle{animation:rock 3.5s infinite ease-in-out}@keyframes rock{25%{rotate:8deg}75%{rotate:-8deg}}
+.a-orbit{animation:orbit 9s infinite ease-in-out}@keyframes orbit{50%{rotate:8deg;scale:1.06}}
+.a-shooting{animation:shoot 5s infinite ease-in-out}@keyframes shoot{0%{translate:-60px 30px;opacity:0}30%,70%{opacity:1}100%{translate:80px -40px;opacity:0}}
+.a-bubble{animation:rise 6s infinite ease-in-out}@keyframes rise{50%{translate:10px -60px;scale:1.15}}
+.a-note{animation:tilt 6s infinite ease-in-out}@keyframes tilt{50%{rotate:-7deg;translate:0 -10px}}
+.a-stamp{animation:flip 7s infinite ease-in-out}@keyframes flip{50%{transform:rotateY(180deg)}}
+.a-window{animation:drift 9s infinite ease-in-out}@keyframes drift{50%{translate:30px -12px}}
+.a-speech{animation:pop 4s infinite ease-in-out}@keyframes pop{10%{scale:1.12}20%{scale:1}}
+.a-player{animation:glide 5s infinite ease-in-out}@keyframes glide{50%{translate:0 -14px;scale:1.03}}
+.a-petal{animation:fall 8s linear infinite}@keyframes fall{0%{translate:0 -80px;opacity:0}20%,80%{opacity:1}100%{translate:60px 120px;rotate:300deg;opacity:0}}
+.a-sparkle{animation:blink 1.6s infinite ease-in-out}@keyframes blink{50%{opacity:.2;scale:.6}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* HP: dekorasi diredupkan agar teks tetap terbaca */
+@media (max-width:640px){section{padding:5rem 1rem}section .art{opacity:.75;max-width:28vw}}
+
+html{overflow-x:clip}
+section{overflow:hidden}
+h2{position:relative;z-index:10}
+
+.art{cursor:pointer}
+.btn{z-index:20}
