@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @layer base {
-body{background:linear-gradient(160deg,#FFF9FD,#F7D5E8,#fff,#D8C9F4,#FFF9FD);color:#45344F;font-family:'Plus Jakarta Sans',sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Playfair Display',serif;line-height:1}
+body{background:linear-gradient(160deg,#FFF9FD,#F7D5E8,#fff,#D8C9F4,#FFF9FD);color:#45344F;font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:700;line-height:1.05}
 h2{font-size:clamp(2.4rem,7vw,5.5rem);text-align:center}
 section{position:relative;min-height:100svh;padding:6rem 1.25rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
 button{cursor:pointer}
@@ -50,3 +50,6 @@ h2{position:relative;z-index:10}
 
 .art{cursor:pointer}
 .btn{z-index:20}
+
+h1,h2{background:linear-gradient(100deg,#45344F,#9275B9,#c4679a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.script{line-height:1.25}

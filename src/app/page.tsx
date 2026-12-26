@@ -75,16 +75,16 @@ function Cursor() {
   </>;
 }
 // Tampilkan foto jika file-nya ada, jika belum tampilkan placeholder
-function Photo({ src, alt, fit = "object-cover" }: { src: string; alt: string; fit?: string }) {
+function Photo({ src, alt, fit = "bg-cover" }: { src: string; alt: string; fit?: string }) {
   const [ok, setOk] = useState(false);
   useEffect(() => { setOk(false); const i = new window.Image(); i.onload = () => setOk(true); i.src = src; return () => { i.onload = null; }; }, [src]);
-  return ok ? <img src={src} alt={alt} draggable={false} className={`size-full ${fit}`} /> : <span className="p-3 text-center text-sm">Foto: {src.split("/").pop()}</span>;
+  return ok ? <div role="img" aria-label={alt} onContextMenu={e => e.preventDefault()} onDragStart={e => e.preventDefault()} className={`size-full select-none bg-center bg-no-repeat [-webkit-touch-callout:none] ${fit}`} style={{ backgroundImage: `url(${src})` }} /> : <span className="p-3 text-center text-sm">Foto: {src.split("/").pop()}</span>;
 }
 const menu = [["home", "Home"], ["universe", "Her universe"], ["world", "Her world"], ["music", "Music"], ["memories", "Memories"], ["letter", "Letter"]];
 
 export default function Page() {
   const [open, setOpen] = useState(false), [active, setActive] = useState("home"), [wipe, setWipe] = useState(false);
-  const [info, setInfo] = useState(""), [album, setAlbum] = useState<number | null>(null), [photo, setPhoto] = useState<number | null>(null);
+  const [info, setInfo] = useState<string[] | null>(null), [album, setAlbum] = useState<number | null>(null), [photo, setPhoto] = useState<number | null>(null);
   const [mail, setMail] = useState(false), [typed, setTyped] = useState(0);
   const lenis = useRef<Lenis | null>(null), track = useRef<HTMLDivElement>(null), wrap = useRef<HTMLDivElement>(null), dragged = useRef(false);
   const { scrollYProgress } = useScroll();
@@ -140,9 +140,9 @@ export default function Page() {
       <div className="relative w-48 md:w-64 aspect-[3/4] rounded-t-full rounded-b-3xl overflow-hidden border-8 border-white shadow-2xl bg-[#D8C9F4] grid place-items-center"><Photo src={face} alt={me.name} /></div>
       <div className="relative w-[min(90vw,34rem)] aspect-square grid place-items-center">
         <img src="/assets/deco/orbit.png" alt="" className="a-orbit absolute w-full" />
-        <div className="glass !rounded-full size-56 grid place-content-center text-center p-4"><h3 className="text-2xl">{me.name}</h3><p className="script" aria-live="polite">{info || "Tap an object"}</p></div>
-        {[["moon", `Born ${me.birthday}`, "left-0 top-0"], ["star", `Height ${me.height}`, "right-0 top-4"], ["heart", `Weight ${me.weight}`, "left-2 bottom-4"], ["planet", me.name, "right-0 bottom-0"]].map(([n, t, c]) =>
-          <motion.button key={n} aria-label={t} onClick={() => setInfo(t)} whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} className={`absolute w-16 sm:w-24 ${c}`}><img src={`/assets/deco/${n}.png`} alt="" className={`a-${n}`} /></motion.button>)}
+        <div className="glass !rounded-full size-56 grid place-content-center text-center p-4"><motion.div key={info?.[0] ?? "name"} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} aria-live="polite"><h3 className="text-3xl">{info ? info[0] : me.name}</h3><p className="script">{info ? info[1] : "Tap an object"}</p></motion.div></div>
+        {[["moon", "Birthday", me.birthday, "left-0 top-0"], ["star", "Height", me.height, "right-0 top-4"], ["heart", "Weight", me.weight, "left-2 bottom-4"], ["planet", "Full name", me.name, "right-0 bottom-0"]].map(([n, t, v, c]) =>
+          <motion.button key={n} aria-label={t} onClick={() => setInfo([t, v])} whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }} className={`absolute w-16 sm:w-24 ${c}`}><img src={`/assets/deco/${n}.png`} alt="" className={`a-${n}`} /></motion.button>)}
       </div>
     </section>
 
@@ -217,7 +217,7 @@ export default function Page() {
 
     <AnimatePresence>{photo !== null && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[60] bg-[#45344Fee] grid place-items-center p-6 text-white" onClick={() => setPhoto(null)}>
       <button aria-label="Close photo" className="absolute top-5 right-5"><X /></button>
-      <div className="w-full h-[85svh] grid place-items-center"><Photo src={photos[photo].src} alt={photos[photo].caption} fit="object-contain" /></div>
+      <div className="w-[min(80vw,22rem,52svh)] aspect-[3/4] grid place-items-center"><Photo src={photos[photo].src} alt={photos[photo].caption} fit="bg-contain" /></div>
     </motion.div>}</AnimatePresence>
   </main></MotionConfig>;
 }
